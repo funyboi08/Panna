@@ -2,11 +2,11 @@
 
 A calm, paper-like reader and handwriting notebook for Android tablets, Android phones and Macs. Read your own PDF and EPUB books, or pick from more than 78,000 free ones. Everything stays on your device.
 
-**[Download the latest version](../../releases/latest)** · [Watch the video](docs/panna.mp4) · [Update notes](CHANGELOG.md)
+**[Download the latest version](../../releases/latest)** · [Watch the video](https://funyboi08.github.io/Panna/panna.mp4) · [Update notes](CHANGELOG.md)
 
 **Needs:** Android 8 or newer, or a Mac with Apple silicon and macOS 13 or newer.
 
-[![Watch the video: handwriting turning into neat letters in Panna](docs/video.jpg)](docs/panna.mp4)
+[![Watch the video: handwriting turning into neat letters in Panna](docs/video.jpg)](https://funyboi08.github.io/Panna/panna.mp4)
 
 *Panna* (पन्ना) means both "page" and "emerald". The folded green corner is your bookmark.
 
