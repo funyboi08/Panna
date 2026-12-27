@@ -6,7 +6,7 @@ A calm, paper-like reader and handwriting notebook for Android tablets, Android 
 
 **Needs:** Android 8 or newer, or a Mac with Apple silicon and macOS 13 or newer.
 
-![A book open in Panna, with one line highlighted](docs/marks.jpg)
+[![Watch the video: handwriting turning into neat letters in Panna](docs/video.jpg)](docs/panna.mp4)
 
 *Panna* (पन्ना) means both "page" and "emerald". The folded green corner is your bookmark.
 
@@ -26,7 +26,7 @@ A calm, paper-like reader and handwriting notebook for Android tablets, Android 
 
 | | |
 | --- | --- |
-| ![Two phones showing a book upright and sideways](docs/phone.jpg) | ![Handwriting turning into neat letters](docs/changing.jpg) |
+| ![Two phones showing a book upright and sideways](docs/phone.jpg) | ![A book open in Panna, with one line highlighted](docs/marks.jpg) |
 | ![The free book list](docs/library.jpg) | ![A book on night paper with larger text](docs/papers.jpg) |
 
 ## Install
