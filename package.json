@@ -1,0 +1,43 @@
+{
+  "name": "panna",
+  "productName": "Panna",
+  "version": "1.2.2",
+  "private": true,
+  "license": "Apache-2.0",
+  "author": "funyboi08",
+  "homepage": "https://github.com/funyboi08/Panna",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/funyboi08/Panna.git"
+  },
+  "type": "module",
+  "description": "A calm, paper-like reader and notebook",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "test:unit": "vitest run tests/unit",
+    "test:e2e": "node --test --test-concurrency=4 tests/e2e/*.test.mjs",
+    "mac": "npm run build && node tools/mac.mjs",
+    "dmg": "node tools/dmg.mjs",
+    "apk": "npm run build && node tools/apk.mjs",
+    "test": "npm run test:unit && npm run build && npm run test:e2e",
+    "test:mac": "node --test tests/mac/mac.test.mjs",
+    "release": "npm test && node tools/apk.mjs && node tools/mac.mjs && npm run test:mac && npm run dmg",
+    "share": "node tools/share.mjs"
+  },
+  "dependencies": {
+    "dompurify": "^3.5.2",
+    "fflate": "^0.8.4",
+    "pdfjs-dist": "^6.5.438"
+  },
+  "devDependencies": {
+    "@electron/packager": "^20.3.1",
+    "electron": "^45.8.2",
+    "happy-dom": "^21.0.4",
+    "playwright-core": "^1.66.1",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  }
+}

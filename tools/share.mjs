@@ -1,0 +1,17 @@
+// Lets a tablet or phone on the same Wi-Fi install Panna: npm run share. Only this page and the APK can be opened.
+import { createServer } from 'node:http'; import { createReadStream, readFileSync, statSync } from 'node:fs'; import { networkInterfaces } from 'node:os'; import { pipeline } from 'node:stream';
+const at = p => new URL('../' + p, import.meta.url), port = +process.env.PORT || 8420, apk = at('release/Panna.apk'), icon = readFileSync(at('public/icon.svg'), 'utf8').trim();
+const page = () => { const { size, mtime } = statSync(apk), { version } = JSON.parse(readFileSync(at('package.json'), 'utf8')); return `<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Install Panna</title><style>
+body{margin:0;background:#d8d3c5;color:#23221e;font:18px/1.55 system-ui,sans-serif}main{max-width:34rem;margin:0 auto;padding:40px 24px 60px}svg{width:88px;display:block}h1{font-size:30px;line-height:1.2;margin:20px 0 4px}p{margin:0 0 24px}a{display:inline-block;background:#23221e;color:#f1eee4;text-decoration:none;font-weight:600;padding:15px 26px;border-radius:7px}a:focus-visible{outline:3px solid #0a6647;outline-offset:3px}h2{font-size:20px;margin:38px 0 8px}ol{margin:0;padding-left:1.4em}li{margin:0 0 12px;padding-left:.3em}small{display:block;margin-top:12px;color:#57544b;font-size:15px}</style>
+<main>${icon}<h1>Install Panna</h1><p>One app for your tablet and your phone.</p><a href="/Panna.apk" download>Download Panna</a><small>Version ${version}, ${(size / 2 ** 20).toFixed(1)} MB, made ${mtime.toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' })}</small>
+<h2>After you tap Download</h2><ol><li>If the browser says the file might be harmful, choose <b>Download anyway</b> or <b>Keep</b>. It says this about every app that is not from the Play Store.</li><li>Open the downloaded file.</li><li>If Android asks, choose <b>Settings</b> and turn on <b>Allow from this source</b>, then go back.</li><li>Choose <b>Install</b>. If Play Protect asks, choose <b>More details</b>, then <b>Install anyway</b>.</li></ol>
+<h2>To update later</h2><p>Install the new file over the old one. Your books and notes stay.</p></main></html>`; };
+createServer((q, s) => {
+  const p = q.url.split('?')[0], head = { 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'no-referrer' }, no = (c, t) => { s.writeHead(c, { ...head, 'Content-Type': 'text/plain' }); s.end(t); };
+  if (q.method != 'GET' && q.method != 'HEAD') return no(405, 'Not allowed');
+  try {
+    if (p == '/') { const b = page(); s.writeHead(200, { ...head, 'Content-Type': 'text/html; charset=utf-8', 'Content-Security-Policy': "default-src 'none'; style-src 'unsafe-inline'" }); return void s.end(q.method == 'HEAD' ? '' : b); }
+    if (p == '/Panna.apk') { s.writeHead(200, { ...head, 'Content-Type': 'application/vnd.android.package-archive', 'Content-Length': statSync(apk).size, 'Content-Disposition': 'attachment; filename="Panna.apk"' }); if (q.method == 'HEAD') return void s.end(); return void pipeline(createReadStream(apk), s, () => {}); }
+  } catch { return no(500, 'Make the app first: npm run apk'); }
+  no(404, 'Not found');
+}).listen(port, '0.0.0.0', () => { for (const [n, l] of Object.entries(networkInterfaces())) for (const a of l) if (a.family == 'IPv4' && !a.internal) console.log(`${n}: http://${a.address}:${port}`); });

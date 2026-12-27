@@ -1,0 +1,34 @@
+plugins { id "com.android.application" }
+
+// Read through "providers", so that Gradle notices a new version number instead of reusing the old one.
+def pkg = new groovy.json.JsonSlurper().parseText(providers.fileContents(layout.projectDirectory.file("../../package.json")).asText.get())
+def v = pkg.version.tokenize(".")*.toInteger()
+
+android {
+  namespace "app.panna"
+  compileSdk 36
+  defaultConfig {
+    applicationId "app.panna.reader"
+    minSdk 26
+    targetSdk 36
+    versionCode v[0] * 10000 + v[1] * 100 + v[2]
+    versionName pkg.version
+    // Real phones and tablets. This leaves out the parts of the handwriting reader made for PC chips.
+    ndk { abiFilters "arm64-v8a", "armeabi-v7a" }
+  }
+  buildTypes {
+    release {
+      minifyEnabled false
+      // Signed with this Mac's own Android key, which is right for personal installs.
+      // The Play Store would need a separate upload key.
+      signingConfig signingConfigs.debug
+    }
+  }
+  compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+  androidResources { noCompress "bin", "wasm", "woff2" }
+}
+
+dependencies {
+  // Reads handwriting on the device, without sending it anywhere.
+  implementation "com.google.mlkit:digital-ink-recognition:19.0.0"
+}
